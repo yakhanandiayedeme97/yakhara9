@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<title>APPLICATION CEDT - RUFISQUE</title>
+
+<link rel="stylesheet" href="BIBLIOTHEQUE/leaflet.css">
+<link rel="stylesheet" href="BIBLIOTHEQUE/css/bootstrap.min.css">
+
+<script src="BIBLIOTHEQUE/leaflet-src.js"></script>
+<script src="BIBLIOTHEQUE/jquery-3.2.0.min.js"></script>
+
+<style>
+
+#map{
+height:100vh;
+}
+
+#sidebar{
+background:white;
+padding:20px;
+height:100vh;
+border-right:2px solid #ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+<div class="row">
+
+<div id="sidebar" class="col-md-3">
+
+<h4>Zoom : <span id="zoomlevel">-</span></h4>
+<h4>Position : <span id="MoussePosition">-</span></h4>
+<h4>Centre : <span id="Mapcentre">-</span></h4>
+
+</div>
+
+<div id="map" class="col-md-9"></div>
+
+</div>
+
+</div>
+
+
+<script src="Donnee/Rufisque%20est.js"></script>
+<script src="Donnee/route.js"></script>
+<script src="Donnee/region.js"></script>
+
+<script>
+
+var mymap;
+
+$(document).ready(function(){
+
+mymap = L.map('map',{
+center:[14.72115,-17.43952],
+zoom:12
+});
+
+/* FOND OSM */
+
+var OSM = L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{maxZoom:19}
+).addTo(mymap);
+
+
+/* ZONE RUFISQUE EST */
+
+var rufisqueLayer = L.geoJSON(rufisqueest,{
+style:{
+color:"black",
+weight:2,
+fillColor:"green",
+fillOpacity:0.6
+}
+}).addTo(mymap);
+
+
+/* ROUTES */
+
+var routeLayer = L.geoJSON(route,{
+style:{
+color:"red",
+weight:4
+}
+}).addTo(mymap);
+
+
+/* REGIONS */
+
+var regionLayer = L.geoJSON(region,{
+style:{
+color:"black",
+weight:1,
+fillColor:"#f1c40f",
+fillOpacity:0.4
+}
+}).addTo(mymap);
+
+
+/* ECHELLE */
+
+L.control.scale().addTo(mymap);
+
+
+/* INFO CARTE */
+
+mymap.on('zoomend',function(){
+$("#zoomlevel").html(mymap.getZoom());
+});
+
+mymap.on('mousemove',function(e){
+$("#MoussePosition").html(e.latlng.toString());
+});
+
+mymap.on('moveend',function(){
+$("#Mapcentre").html(mymap.getCenter().toString());
+});
+
+});
+
+</script>
+
+</body>
+</html>
